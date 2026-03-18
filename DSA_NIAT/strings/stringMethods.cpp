@@ -49,12 +49,14 @@ int main() {
 
     // string::npos represents "not found"
     // npos means => no position : This is the maximum value of size_t.
+    // npos -> unsigned long long int -> 18446744073709551615 (on a 64-bit system)
     /*
     Why C++ Uses npos ?
     Indexes of strings start from 0.
     So C++ needs a value that cannot be a valid index.
     Therefore it uses the largest possible number (size_t max value) to represent "not found".
     */
+   // if you store npos in int, it will wrap around to -1 because npos is an unsigned value and int is signed.
     cout << "Value of string::npos: " << string::npos << endl;
 
 

@@ -18,11 +18,9 @@ int binarySearch(int arr[], int target, int n){
     
     while(low <= high){
         mid = (low + high)/2;
-        
         if(arr[mid] == target) return mid;
-        if(arr[mid] < target) high = mid - 1;
-        else low = mid + 1;
-        
+        if(arr[mid] < target) low = mid + 1;
+        else high = mid - 1;
     }
     return -1;
 }
@@ -30,26 +28,25 @@ int binarySearch(int arr[], int target, int n){
 int binarySearchRecursive(int arr[], int target, int low, int high){
     
     if(low <= high){
-        
         int mid = (low + high)/2;
-        
         if (arr[mid] == target) return mid;
-        
-        if (arr[mid] > target){
-            return binarySearchRecursive(arr,target,mid+1,high);
+        if (arr[mid] < target){
+            return binarySearchRecursive(arr, target, mid+1, high);
         }
-        return binarySearchRecursive(arr,target,low, mid-1);
+        return binarySearchRecursive(arr, target, low, mid-1);
     }
     return -1;
 }
 
 int main(){
     int n;
+    printf("enter no of elements: ");
     scanf("%d", &n);
     
     int arr[n];
         
     for(int i = 0; i < n; i++){
+        printf("enter element %d: ", i);
         scanf("%d", &arr[i]);
     }
     
